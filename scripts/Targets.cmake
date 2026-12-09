@@ -765,7 +765,7 @@ function(target_link_libraries TARGET)
         elseif("${_ARG}" STREQUAL "RAW")
             set(ALLOW_RAW TRUE)
             remove_argument(FLAG ARGN RAW)
-        else()
+        elseif(NOT "${_ARG}" STREQUAL "dl") # Special case due to `CMAKE_DL_LIBS`
             if("${CURRENT_KEYWORD}" STREQUAL "")
                 message(AUTHOR_WARNING "Keywordless target_link_libraries() is not allowed.")
                 set(FORCE_KEYWORD "PUBLIC")
