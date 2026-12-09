@@ -250,6 +250,11 @@ function(add_external_project TARGET)
         INSTALL_DIR ${EP_INSTALL_DIR}
         BUILD_BYPRODUCTS ${ep_BUILD_BYPRODUCTS}
 
+        # The timestamps of downloaded things should not come from the downloaded
+        # archive itself, because that's obviously fucking insane and breaks
+        # build incrementality.
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+
         # Forward all the other arguments, suitably fiddled-with.
         "${EXTRA_ARGS}"
     )
