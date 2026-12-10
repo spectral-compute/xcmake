@@ -13,9 +13,15 @@ define_xcmake_target_property(
 )
 target_compile_options(DEBUG_INFO_EFFECTS INTERFACE
     -g
+
+    # Compress debuginfo (except in CUDA device code when nvptx rejects it).
+    -Xarch_host -gz=zlib
 )
 target_optional_compile_options(DEBUG_INFO_EFFECTS INTERFACE
     -gcolumn-info
     -fdebug-macro
     -fno-limit-debug-info
+)
+target_link_options(DEBUG_INFO_EFFECTS INTERFACE
+    -gz=zlib
 )
