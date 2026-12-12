@@ -338,7 +338,8 @@ function(add_release_header_library TARGET)
             --compress # Remove blank lines, and so on.
             "${PCPP_ARGS}" -o "${DST_HDR_PATH}" "${CMAKE_CURRENT_BINARY_DIR}/${TARGET}-pcpp-1.h"
 
-        DEPENDS "${SRC_HEADER_FILES}"
+        # The glob above finds only HEADER_EXT files, so name the entry point too: nvfunctional has no extension.
+        DEPENDS "${SRC_HDR_PATH}" "${SRC_HEADER_FILES}"
     )
 
     # Format the header.
