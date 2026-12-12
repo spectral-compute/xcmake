@@ -11,6 +11,10 @@ else()
     set(DOCOPT_FLAGS "")
     if(MSVC)
         set(DOCOPT_FLAGS "/EHsc") # Sets the exception handling mode
+        # docopt matches each indented usage line with std::regex, and MSVC's matcher recurses about once per character
+        # there. Its x64 default of 600 levels makes a usage section of a few hundred characters throw
+        # regex_error(error_stack), which docopt doesn't catch.
+        string(APPEND DOCOPT_FLAGS " /D_REGEX_MAX_STACK_COUNT=3000")
     endif()
 
     get_ep_url(DOCOPT_URL https://github.com/docopt/docopt.cpp.git docopt)
