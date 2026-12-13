@@ -68,8 +68,13 @@ macro(check_cxx_diagnostic_flag FLAG OUTVAR)
             set(${OUTVAR} 0 CACHE BOOL "")
         else()
             message(BLUE "Performing Test ${OUTVAR}")
+            if (CMAKE_HOST_WIN32)
+                set(_XCMAKE_NULL_DEVICE NUL)
+            else()
+                set(_XCMAKE_NULL_DEVICE /dev/null)
+            endif()
             execute_process(
-                COMMAND ${CMAKE_CXX_COMPILER} -c -Werror=unknown-warning-option -o /dev/null "${FLAG}" "${XCMAKE_TOOLS_DIR}/empty.cpp"
+                COMMAND ${CMAKE_CXX_COMPILER} -c -Werror=unknown-warning-option -o ${_XCMAKE_NULL_DEVICE} "${FLAG}" "${XCMAKE_TOOLS_DIR}/empty.cpp"
                 ERROR_VARIABLE CLANG_OUT
                 RESULT_VARIABLE RETURN_CODE
             )
@@ -444,7 +449,7 @@ function(init_default_flags)
             # Stop Windows including more headers than needed
             -DWIN32_LEAN_AND_MEAN
             -DNOMINMAX # Maybe don't break std::min and std::max by default?
-            -D_CONTAINER_DEBUG_LEVEL=${DEBUG_LEVEL_VAL}
+            # _CONTAINER_DEBUG_LEVEL is not set: MSVC's STL rejects it since 14.44.
             -D_ITERATOR_DEBUG_LEVEL=${DEBUG_LEVEL_VAL}
         )
     endif()
