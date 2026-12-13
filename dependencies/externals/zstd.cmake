@@ -1,6 +1,12 @@
 include_guard(GLOBAL)
 include(ExternalProj)
 
+# With MSVC, zstd calls its static library zstd_static (zstd.lib would be the DLL's import library).
+set(ZSTD_MSVC_LIB "${EP_INSTALL_DIR}/${CMAKE_INSTALL_LIBDIR}/zstd_static.lib")
+if (MSVC)
+    set(ZSTD_EXTRA_BYPRODUCTS BUILD_BYPRODUCTS "${ZSTD_MSVC_LIB}")
+endif()
+
 get_ep_url(ZSTD_URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz zstd)
 add_external_project(zstd_proj
     URL               ${ZSTD_URL}
@@ -14,7 +20,12 @@ add_external_project(zstd_proj
         -DZSTD_LEGACY_SUPPORT=OFF
     STATIC_LIBRARIES
         zstd
+    ${ZSTD_EXTRA_BYPRODUCTS}
 )
+
+if (MSVC)
+    set_target_properties(zstd PROPERTIES IMPORTED_LOCATION "${ZSTD_MSVC_LIB}")
+endif()
 
 # zstd's multithreaded compression uses pthreads.
 find_package(Threads REQUIRED)
