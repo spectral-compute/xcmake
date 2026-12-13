@@ -324,8 +324,9 @@ function(add_release_header_library TARGET)
         # Use sed, not the preprocessor, to delete the `#ifndef __XCMAKE_PREPROCESS_FINAL_UNDEF__` blocks.
         # This entirely hides the contents of those blocks from pcpp, preserving their definition _and_
         # preventing them from being expanded during pcpp.
-        COMMAND "${SED}" -i
-                -Ee "s|#ifndef +__XCMAKE_PREPROCESS_FINAL_UNDEF__.*||g\;s|#endif */[/*] *__XCMAKE_PREPROCESS_FINAL_UNDEF__.*||g"
+        COMMAND "${SED}" -i -E
+                -e "s|#ifndef +__XCMAKE_PREPROCESS_FINAL_UNDEF__.*||g"
+                -e "s|#endif */[/*] *__XCMAKE_PREPROCESS_FINAL_UNDEF__.*||g"
                 "${CMAKE_CURRENT_BINARY_DIR}/${TARGET}-pcpp-1.h"
 
         # Delete comments.
@@ -354,8 +355,10 @@ function(add_release_header_library TARGET)
             OUTPUT "${DST_HDR_PATH}" APPEND
             COMMAND "${CLANG_FORMAT}" -i "${DST_HDR_PATH}" --sort-includes=0 "-style=${FORMAT}"
 
-            # Remove stupid whitespace from partial macro processing.
-            COMMAND "${SED}" -i -Ee "s/ +\\\\$/ \\\\/g" "${DST_HDR_PATH}"
+            # Remove stupid whitespace from partial macro processing. Git for Windows' sed parses its command line
+            # like a POSIX shell, so a doubled backslash would reach it halved: a bracket expression matches the
+            # backslash either way, and \1 puts it back.
+            COMMAND "${SED}" -i -E -e "s/ +([\\\\])$/ \\1/g" "${DST_HDR_PATH}"
         )
     endif()
 
