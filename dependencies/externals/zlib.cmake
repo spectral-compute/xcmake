@@ -1,10 +1,10 @@
 include_guard(GLOBAL)
 include(ExternalProj)
 
-# On Windows, we need _CRT_DECLARE_NONSTDC_NAMES.
+# On Windows, we need _CRT_DECLARE_NONSTDC_NAMES, and zlib names its static library libzs for an MSVC-style compiler.
 set(LIB_NAME z)
 if (WIN32)
-    set(LIB_NAME zs)
+    set(LIB_NAME libzs)
     set(COMPILE_OPTIONS -D_CRT_DECLARE_NONSTDC_NAMES)
 endif()
 
