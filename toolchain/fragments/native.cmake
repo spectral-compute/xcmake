@@ -1,4 +1,8 @@
-set(CMAKE_CROSSCOMPILING 0)
+# The native OS, unless the user picked another one (e.g: CMAKE_SYSTEM_NAME=Windows on Linux). CMake then knows it's
+# cross compiling.
+if (NOT CMAKE_SYSTEM_NAME OR "${CMAKE_SYSTEM_NAME}" STREQUAL "${CMAKE_HOST_SYSTEM_NAME}")
+    set(CMAKE_CROSSCOMPILING 0)
+endif()
 
 set(DUMP_MACHINE_EXTRA_ARGS)
 
