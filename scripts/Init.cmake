@@ -8,7 +8,8 @@ set(XCMAKE_INCLUDED ON)
 # This script is included before project(), and can do initial envrionment configuration.
 cmake_policy(VERSION 3.13)
 
-set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_LIST_DIR}/../toolchain/toolchain.cmake)
+# Normalisation prevents external projects considering it changed when it hasn't.
+cmake_path(SET CMAKE_TOOLCHAIN_FILE NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../toolchain/toolchain.cmake")
 
 # We have one toolchain file to rule them all, so users are not expected to need to change it. Ever.
 mark_as_advanced(CMAKE_TOOLCHAIN_FILE)
