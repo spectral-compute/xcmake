@@ -73,8 +73,10 @@ macro(check_cxx_diagnostic_flag FLAG OUTVAR)
             else()
                 set(_XCMAKE_NULL_DEVICE /dev/null)
             endif()
+            # A relative path, because clang-cl takes an absolute one such as /work/... for its /w option.
             execute_process(
-                COMMAND ${CMAKE_CXX_COMPILER} -c -Werror=unknown-warning-option -o ${_XCMAKE_NULL_DEVICE} "${FLAG}" "${XCMAKE_TOOLS_DIR}/empty.cpp"
+                COMMAND ${CMAKE_CXX_COMPILER} -c -Werror=unknown-warning-option -o ${_XCMAKE_NULL_DEVICE} "${FLAG}" empty.cpp
+                WORKING_DIRECTORY "${XCMAKE_TOOLS_DIR}"
                 ERROR_VARIABLE CLANG_OUT
                 RESULT_VARIABLE RETURN_CODE
             )
